@@ -1,43 +1,57 @@
-#include <iostream>
-#include "utils.h"
 #include "lab1.h"
 #include "lab2.h"
+#include "utils.h"
+#include <iostream>
+
+#ifdef _WIN32
+#include <windows.h>
+#endif
 
 /**
- * @brief Выводит глобальное меню выбора лабораторных работ.
+ * @brief Выводит главное меню выбора лабораторных работ проекта.
  */
 void printMainMenu() {
-    std::cout << "====================================" << std::endl;
-    std::cout << "      ГЛАВНОЕ МЕНЮ ПРОЕКТА          " << std::endl;
-    std::cout << "====================================" << std::endl;
-    std::cout << " 1: Лабораторная работа №1" << std::endl;
-    std::cout << " 2: Лабораторная работа №2" << std::endl;
-    std::cout << " 0: Выход из программы" << std::endl;
-    std::cout << "=======================================" << std::endl;
-    std::cout << "Выберите номер лабораторной работы: ";
+    clearScreen();
+    std::cout << "====================================\n"
+              << "      ГЛАВНОЕ МЕНЮ ПРОЕКТА          \n"
+              << "====================================\n"
+              << " 1: Лабораторная работа №1\n"
+              << " 2: Лабораторная работа №2\n"
+              << " 0: Выход из программы\n"
+              << "====================================\n"
+              << "Выберите номер лабораторной работы: ";
 }
 
+/**
+ * @brief Точка входа в консольное приложение лабораторных работ.
+ * @return Код завершения программы (0 при штатном выходе).
+ */
 int main() {
-    setlocale(LC_ALL, "Russian");
+#ifdef _WIN32
+    SetConsoleOutputCP(CP_UTF8);
+    SetConsoleCP(CP_UTF8);
+#endif
+    setlocale(LC_ALL, ".UTF-8");
 
     while (true) {
         printMainMenu();
-        int choice = getSafeInput();
+        const int choice = getSafeInput();
 
         switch (choice) {
             case 0:
-                std::cout << "Программа завершена." << std::endl;
+                std::cout << "Программа завершена.\n";
                 return 0;
             case 1:
-                std::cout << std::endl;
+                std::cout << '\n';
                 runLab1();
                 break;
             case 2:
-                std::cout << std::endl;
+                std::cout << '\n';
                 runLab2();
+                break;
             default:
-                std::cout << "Такой лабораторной работы не существует. Попробуйте снова." << std::endl << std::endl;
+                std::cout << "Ошибка: такой лабораторной работы не существует. Попробуйте снова.\n\n";
+                break;
         }
     }
-    return 0;
 }
