@@ -18,4 +18,10 @@ add_executable(Programming_labs
         lab1.h
         lab2.cpp
         lab2.h
-        )
+        lab3.cpp
+        lab3.h
+        lab3_task2.cpp
+        lab3_task2.h
+        lab3_task6.cpp
+        lab3_task6.h
+        lab3.cpp lab3.h lab3_task2.cpp lab3_task2.h lab3_task6.cpp lab3_task6.h)

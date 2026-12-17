@@ -1,6 +1,7 @@
 #include "utils.h"
 #include <iostream>
 #include <limits>
+#include <new>
 
 #ifdef _WIN32
 #include <windows.h>
@@ -11,10 +12,6 @@
 
 namespace {
 
-/**
- * @brief Возвращает текущую высоту видимого окна консоли в строках.
- * @return Количество строк (по умолчанию 25, если определить размер не удалось).
- */
     int getConsoleRows() {
 #ifdef _WIN32
         CONSOLE_SCREEN_BUFFER_INFO csbi;
@@ -32,9 +29,6 @@ namespace {
         return 25;
     }
 
-/**
- * @brief Включает поддержку ANSI escape-последовательностей в консоли Windows.
- */
     void enableAnsiEscape() {
 #ifdef _WIN32
         static bool initialized = false;
@@ -69,11 +63,54 @@ int getSafeInput() {
 void clearScreen() {
     enableAnsiEscape();
     const int rows = getConsoleRows();
-
-    // Прокручиваем окно ровно на его текущую высоту, сохраняя историю скролла
     for (int i = 0; i < rows; ++i) {
         std::cout << '\n';
     }
-    // Перемещаем курсор в левый верхний угол видимой области и сбрасываем буфер
     std::cout << "\033[H" << std::flush;
+}
+
+int manualStrLen(const char* str) {
+    if (str == nullptr) {
+        return 0;
+    }
+    const char* ptr = str;
+    while (*ptr != '\0') {
+        ++ptr;
+    }
+    return static_cast<int>(ptr - str);
+}
+
+char* manualStrDup(const char* source) {
+    if (source == nullptr) {
+        return nullptr;
+    }
+    const int len = manualStrLen(source);
+    char* copy = new (std::nothrow) char[len + 1];
+    if (copy == nullptr) {
+        return nullptr;
+    }
+    const char* srcPtr = source;
+    char* dstPtr = copy;
+    while (*srcPtr != '\0') {
+        *dstPtr++ = *srcPtr++;
+    }
+    *dstPtr = '\0';
+    return copy;
+}
+
+int manualStrCmp(const char* lhs, const char* rhs) {
+    if (lhs == rhs) {
+        return 0;
+    }
+    if (lhs == nullptr) {
+        return -1;
+    }
+    if (rhs == nullptr) {
+        return 1;
+    }
+    while (*lhs != '\0' && *lhs == *rhs) {
+        ++lhs;
+        ++rhs;
+    }
+    return static_cast<unsigned char>(*lhs) - static_cast<unsigned char>(*rhs);
 }
