@@ -24,4 +24,6 @@ add_executable(Programming_labs
         lab3_task2.h
         lab3_task6.cpp
         lab3_task6.h
-        lab3.cpp lab3.h lab3_task2.cpp lab3_task2.h lab3_task6.cpp lab3_task6.h)
+        lab4.cpp
+        lab4.h
+        lab4.cpp lab4.h)
