@@ -26,4 +26,14 @@ add_executable(Programming_labs
         lab3_task6.h
         lab4.cpp
         lab4.h
-        lab4.cpp lab4.h)
+        Shape.cpp
+        Shape.h
+        Circle.cpp
+        Circle.h
+        Rectangle.cpp
+        Rectangle.h
+        Triangle.cpp
+        Triangle.h
+        lab5.cpp
+        lab5.h
+        )
